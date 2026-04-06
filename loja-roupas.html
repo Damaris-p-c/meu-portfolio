@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MAEVE — Moda Feminina</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #f7f4ef;
+      --warm-white: #fdfcfa;
+      --charcoal: #1c1c1a;
+      --mid: #6b6860;
+      --light: #b8b4ac;
+      --border: #e4e0d8;
+      --accent: #c9a96e;
+      --accent-light: #f0e9dc;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--warm-white);
+      color: var(--charcoal);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      cursor: none;
+    }
+
+    /* ── CURSOR ── */
+    .cursor {
+      position: fixed;
+      width: 10px; height: 10px;
+      background: var(--charcoal);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform .1s, width .25s, height .25s, background .25s;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1px solid var(--charcoal);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform .18s ease, width .25s, height .25s, opacity .25s;
+      opacity: .5;
+    }
+    body:hover .cursor-ring { opacity: .5; }
+
+    /* ── ANNOUNCEMENT BAR ── */
+    .announcement {
+      background: var(--charcoal);
+      color: var(--light);
+      text-align: center;
+      padding: .6rem;
+      font-size: .7rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(253,252,250,.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 0 3rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      height: 64px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--mid);
+      text-decoration: none;
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--charcoal); }
+
+    .logo {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 1.9rem;
+      letter-spacing: .25em;
+      color: var(--charcoal);
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-icon {
+      background: none;
+      border: none;
+      cursor: none;
+      color: var(--charcoal);
+      font-size: .95rem;
+      position: relative;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -6px; right: -8px;
+      background: var(--accent);
+      color: white;
+      font-size: .55rem;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Jost', sans-serif;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 100px);
+    }
+
+    .hero-left {
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 5rem 6rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left::before {
+      content: 'SS25';
+      position: absolute;
+      bottom: 3rem; right: 3rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 7rem;
+      font-weight: 300;
+      color: var(--border);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .hero-season {
+      font-size: .68rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      animation: fadeIn .7s .2s forwards;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(3.5rem, 5.5vw, 5.5rem);
+      line-height: 1.08;
+      letter-spacing: -.01em;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeIn .8s .35s forwards;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      color: var(--mid);
+      font-size: .88rem;
+      line-height: 1.8;
+      max-width: 340px;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeIn .8s .5s forwards;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      opacity: 0;
+      animation: fadeIn .8s .65s forwards;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: .9rem 2.2rem;
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      font-size: .72rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all .25s;
+      cursor: none;
+    }
+
+    .btn-dark {
+      background: var(--charcoal);
+      color: var(--warm-white);
+      border: 1px solid var(--charcoal);
+    }
+    .btn-dark:hover { background: transparent; color: var(--charcoal); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--charcoal);
+      border: 1px solid var(--charcoal);
+    }
+    .btn-outline:hover { background: var(--charcoal); color: var(--warm-white); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      background: #e8e2d9;
+    }
+
+    .hero-img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    /* SVG fashion illustration */
+    .fashion-figure {
+      opacity: .18;
+    }
+
+    .hero-label {
+      position: absolute;
+      bottom: 2.5rem; left: 2.5rem;
+      background: var(--warm-white);
+      padding: 1.2rem 1.5rem;
+      opacity: 0;
+      animation: fadeIn .8s .8s forwards;
+    }
+
+    .hero-label span {
+      display: block;
+      font-size: .65rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: .3rem;
+    }
+    .hero-label strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+    }
+    .hero-label .price {
+      font-size: .8rem;
+      color: var(--accent);
+      margin-top: .3rem;
+      display: block;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      padding: .9rem 0;
+      background: var(--cream);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 22s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-track span {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5rem;
+      font-size: .68rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--mid);
+      padding-right: 2.5rem;
+    }
+
+    .marquee-track span::after {
+      content: '✦';
+      color: var(--accent);
+      font-size: .5rem;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── CATEGORIES ── */
+    .categories {
+      padding: 6rem 3rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+    }
+
+    .section-label {
+      font-size: .68rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .6rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.1;
+    }
+
+    .view-all {
+      font-size: .7rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--mid);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      transition: color .2s, border-color .2s;
+    }
+    .view-all:hover { color: var(--charcoal); border-color: var(--charcoal); }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .cat-item {
+      background: var(--warm-white);
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: auto;
+      cursor: none;
+    }
+
+    .cat-item:first-child { aspect-ratio: 3/4; }
+    .cat-item:not(:first-child) { aspect-ratio: 1; }
+
+    .cat-bg {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .5s ease;
+    }
+
+    .cat-item:hover .cat-bg { transform: scale(1.03); }
+
+    .cat-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 2rem;
+      background: linear-gradient(transparent, rgba(28,28,26,.5));
+    }
+
+    .cat-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: white;
+      letter-spacing: .05em;
+    }
+
+    .cat-count {
+      font-size: .65rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.65);
+      margin-top: .2rem;
+    }
+
+    /* ── PRODUCTS ── */
+    .products {
+      padding: 4rem 3rem 6rem;
+      background: var(--cream);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .product-card {
+      cursor: none;
+    }
+
+    .product-img {
+      aspect-ratio: 3/4;
+      background: var(--warm-white);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: var(--charcoal);
+      color: var(--warm-white);
+      font-size: .6rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .3rem .7rem;
+    }
+
+    .product-badge.sale { background: var(--accent); }
+
+    .product-actions {
+      position: absolute;
+      bottom: -60px;
+      left: 0; right: 0;
+      background: rgba(28,28,26,.85);
+      padding: 1rem;
+      text-align: center;
+      transition: bottom .3s ease;
+    }
+
+    .product-card:hover .product-actions { bottom: 0; }
+
+    .product-actions button {
+      background: none;
+      border: none;
+      color: white;
+      font-family: 'Jost', sans-serif;
+      font-size: .7rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      cursor: none;
+      width: 100%;
+      padding: .4rem;
+      transition: color .2s;
+    }
+    .product-actions button:hover { color: var(--accent); }
+
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      margin-bottom: .3rem;
+    }
+
+    .product-cat {
+      font-size: .65rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: .5rem;
+    }
+
+    .product-price {
+      font-size: .85rem;
+      color: var(--charcoal);
+    }
+
+    .product-price .old {
+      text-decoration: line-through;
+      color: var(--light);
+      margin-right: .5rem;
+    }
+
+    .product-price .new { color: var(--accent); }
+
+    /* ── COLORS ── */
+    .color-dots {
+      display: flex;
+      gap: .4rem;
+      margin-top: .5rem;
+    }
+
+    .dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+    }
+
+    /* ── BANNER ── */
+    .banner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 480px;
+    }
+
+    .banner-left {
+      background: var(--charcoal);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-left::before {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      border: 60px solid rgba(201,169,110,.1);
+      top: -100px; right: -100px;
+    }
+
+    .banner-tag {
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .banner h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      color: white;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .banner h2 em { font-style: italic; color: var(--accent); }
+
+    .banner-desc {
+      color: var(--light);
+      font-size: .85rem;
+      line-height: 1.8;
+      max-width: 300px;
+      margin-bottom: 2.5rem;
+    }
+
+    .banner-right {
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-num {
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18rem;
+      font-weight: 300;
+      color: rgba(201,169,110,.15);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .btn-light {
+      background: white;
+      color: var(--charcoal);
+      border: 1px solid white;
+    }
+    .btn-light:hover { background: transparent; color: white; }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      padding: 6rem 3rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .newsletter .section-label { margin-bottom: .6rem; }
+    .newsletter h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      margin-bottom: 1rem;
+    }
+    .newsletter p {
+      color: var(--mid);
+      font-size: .85rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .email-form {
+      display: flex;
+      max-width: 440px;
+      margin: 0 auto;
+      border: 1px solid var(--charcoal);
+    }
+
+    .email-form input {
+      flex: 1;
+      padding: .9rem 1.2rem;
+      border: none;
+      background: transparent;
+      font-family: 'Jost', sans-serif;
+      font-size: .8rem;
+      color: var(--charcoal);
+      outline: none;
+    }
+
+    .email-form input::placeholder { color: var(--light); }
+
+    .email-form button {
+      padding: .9rem 1.5rem;
+      background: var(--charcoal);
+      color: var(--warm-white);
+      border: none;
+      font-family: 'Jost', sans-serif;
+      font-size: .68rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: background .2s;
+    }
+    .email-form button:hover { background: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal);
+      color: var(--light);
+      padding: 4rem 3rem 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 2rem;
+      letter-spacing: .2em;
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    footer p {
+      font-size: .8rem;
+      line-height: 1.8;
+      color: var(--mid);
+      max-width: 260px;
+    }
+
+    .footer-col h4 {
+      font-size: .65rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: white;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: .7rem; }
+    .footer-col a {
+      color: var(--mid);
+      text-decoration: none;
+      font-size: .8rem;
+      transition: color .2s;
+    }
+    .footer-col a:hover { color: var(--accent); }
+
+    .footer-bottom {
+      border-top: 1px solid #2c2c29;
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .7rem;
+      color: #4a4a46;
+      letter-spacing: .06em;
+    }
+
+    /* ── CART SIDEBAR ── */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.3);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+    .cart-sidebar {
+      position: fixed;
+      top: 0; right: -420px;
+      width: 420px; height: 100%;
+      background: var(--warm-white);
+      z-index: 201;
+      transition: right .35s cubic-bezier(.4,0,.2,1);
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-sidebar.open { right: 0; }
+
+    .cart-header {
+      padding: 2rem 2rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+    }
+    .cart-close {
+      background: none; border: none; cursor: none;
+      font-size: 1.2rem; color: var(--mid);
+    }
+
+    .cart-body {
+      flex: 1;
+      padding: 2rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--mid);
+      font-size: .85rem;
+    }
+
+    .cart-empty-icon { font-size: 2.5rem; opacity: .3; }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 2rem; left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--charcoal);
+      color: white;
+      padding: .9rem 2rem;
+      font-size: .78rem;
+      letter-spacing: .08em;
+      z-index: 500;
+      transition: transform .3s cubic-bezier(.4,0,.2,1);
+      pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .cat-grid { grid-template-columns: 1fr 1fr; }
+      .cat-item:first-child { grid-column: span 2; aspect-ratio: 16/9; }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .banner { grid-template-columns: 1fr; }
+      .banner-right { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      nav { padding: 0 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ANNOUNCEMENT -->
+<div class="announcement">Frete grátis em compras acima de R$299 &nbsp;✦&nbsp; Nova coleção Primavera/Verão 2025 disponível</div>
+
+<!-- NAV -->
+<nav>
+  <ul class="nav-links">
+    <li><a href="#categorias">Coleções</a></li>
+    <li><a href="#produtos">Novidades</a></li>
+    <li><a href="#">Sale</a></li>
+  </ul>
+  <a href="#" class="logo">MAEVE</a>
+  <div class="nav-actions">
+    <button class="nav-icon" onclick="openCart()">
+      🛍
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="nav-icon">♡</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-season">Primavera · Verão 2025</p>
+    <h1>Vista sua<br/><em>essência</em><br/>com leveza</h1>
+    <p class="hero-desc">Peças pensadas para a mulher contemporânea — minimalismo que não abre mão da sofisticação.</p>
+    <div class="hero-cta">
+      <a href="#produtos" class="btn btn-dark">Explorar coleção</a>
+      <a href="#categorias" class="btn btn-outline">Ver lookbook</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <svg class="fashion-figure" width="300" height="500" viewBox="0 0 300 500">
+        <!-- Stylized fashion figure silhouette -->
+        <ellipse cx="150" cy="60" rx="35" ry="40" fill="#1c1c1a"/>
+        <path d="M115 100 C80 130 60 200 70 280 L230 280 C240 200 220 130 185 100 Z" fill="#1c1c1a"/>
+        <path d="M115 100 C100 120 60 150 40 180 L70 190 C85 165 105 140 120 120 Z" fill="#1c1c1a"/>
+        <path d="M185 100 C200 120 240 150 260 180 L230 190 C215 165 195 140 180 120 Z" fill="#1c1c1a"/>
+        <path d="M90 280 C85 350 80 420 85 480 L115 480 C112 420 115 350 120 280 Z" fill="#1c1c1a"/>
+        <path d="M210 280 C215 350 220 420 215 480 L185 480 C188 420 185 350 180 280 Z" fill="#1c1c1a"/>
+        <!-- Dress detail lines -->
+        <path d="M100 180 Q150 200 200 180" stroke="#c9a96e" stroke-width="1.5" fill="none" opacity="0.6"/>
+        <path d="M95 220 Q150 245 205 220" stroke="#c9a96e" stroke-width="1.5" fill="none" opacity="0.4"/>
+      </svg>
+    </div>
+    <div class="hero-label">
+      <span>Destaque da Semana</span>
+      <strong>Vestido Linho Puro</strong>
+      <span class="price">R$ 389,00</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Nova Coleção</span><span>Frete Grátis acima de R$299</span><span>Peças Exclusivas</span>
+    <span>SS25 Disponível</span><span>Devolução em 30 dias</span><span>Tecidos Naturais</span>
+    <span>Nova Coleção</span><span>Frete Grátis acima de R$299</span><span>Peças Exclusivas</span>
+    <span>SS25 Disponível</span><span>Devolução em 30 dias</span><span>Tecidos Naturais</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categorias">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-label">Explorar</p>
+      <h2 class="section-title">Nossas Categorias</h2>
+    </div>
+    <a href="#" class="view-all">Ver tudo →</a>
+  </div>
+  <div class="cat-grid reveal">
+    <div class="cat-item">
+      <div class="cat-bg" style="background: linear-gradient(160deg, #d4cfc8, #b8b2a9);">
+        <svg width="180" height="280" viewBox="0 0 180 280" opacity="0.2">
+          <ellipse cx="90" cy="45" rx="25" ry="28" fill="#1c1c1a"/>
+          <path d="M65 73 C45 95 30 150 38 210 L142 210 C150 150 135 95 115 73 Z" fill="#1c1c1a"/>
+          <path d="M65 73 C55 88 30 105 15 125 L38 133 C50 115 65 98 73 83 Z" fill="#1c1c1a"/>
+          <path d="M115 73 C125 88 150 105 165 125 L142 133 C130 115 115 98 107 83 Z" fill="#1c1c1a"/>
+          <path d="M52 210 C48 240 45 262 48 278 L72 278 C70 262 68 240 68 210 Z" fill="#1c1c1a"/>
+          <path d="M128 210 C132 240 135 262 132 278 L108 278 C110 262 112 240 112 210 Z" fill="#1c1c1a"/>
+          <path d="M40 145 Q90 162 140 145" stroke="#c9a96e" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+      <div class="cat-info">
+        <div class="cat-name">Vestidos</div>
+        <div class="cat-count">48 peças</div>
+      </div>
+    </div>
+    <div class="cat-item">
+      <div class="cat-bg" style="background: linear-gradient(160deg, #e2ddd6, #ccc7be);">
+        <svg width="120" height="160" viewBox="0 0 120 160" opacity="0.2">
+          <path d="M10 20 L30 10 L60 25 L90 10 L110 20 L100 90 L20 90 Z" fill="#1c1c1a"/>
+          <path d="M20 90 L15 160 L55 160 L60 100 L65 160 L105 160 L100 90 Z" fill="#1c1c1a"/>
+        </svg>
+      </div>
+      <div class="cat-info">
+        <div class="cat-name">Blusas</div>
+        <div class="cat-count">36 peças</div>
+      </div>
+    </div>
+    <div class="cat-item">
+      <div class="cat-bg" style="background: linear-gradient(160deg, #e8e3dc, #d6d0c7);">
+        <svg width="120" height="160" viewBox="0 0 120 160" opacity="0.2">
+          <rect x="15" y="10" width="90" height="55" rx="4" fill="#1c1c1a"/>
+          <path d="M15 65 L5 160 L55 160 L60 90 L65 160 L115 160 L105 65 Z" fill="#1c1c1a"/>
+        </svg>
+      </div>
+      <div class="cat-info">
+        <div class="cat-name">Conjuntos</div>
+        <div class="cat-count">24 peças</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="produtos">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-label">Novidades</p>
+      <h2 class="section-title">Recém Chegados</h2>
+    </div>
+    <a href="#" class="view-all">Ver todos →</a>
+  </div>
+  <div class="products-grid">
+
+    <!-- CARD 1 -->
+    <div class="product-card reveal">
+      <div class="product-img" style="background: #ede8e1;">
+        <div class="product-badge">Novo</div>
+        <svg width="100" height="160" viewBox="0 0 100 160" opacity="0.2">
+          <ellipse cx="50" cy="22" rx="18" ry="20" fill="#1c1c1a"/>
+          <path d="M32 42 C18 58 12 95 16 130 L84 130 C88 95 82 58 68 42 Z" fill="#1c1c1a"/>
+          <path d="M32 42 C24 55 8 68 2 82 L16 88 C24 76 34 63 40 51 Z" fill="#1c1c1a"/>
+          <path d="M68 42 C76 55 92 68 98 82 L84 88 C76 76 66 63 60 51 Z" fill="#1c1c1a"/>
+          <path d="M30 130 L26 160 L44 160 L50 142 L56 160 L74 160 L70 130 Z" fill="#1c1c1a"/>
+          <path d="M25 85 Q50 98 75 85" stroke="#c9a96e" stroke-width="1.5" fill="none"/>
+        </svg>
+        <div class="product-actions">
+          <button onclick="addToCart('Vestido Midi Linho')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+      <div class="product-cat">Vestidos</div>
+      <div class="product-name">Vestido Midi Linho</div>
+      <div class="color-dots">
+        <div class="dot" style="background:#e8e0d4;"></div>
+        <div class="dot" style="background:#c4b8a8;"></div>
+        <div class="dot" style="background:#1c1c1a;"></div>
+      </div>
+      <div class="product-price" style="margin-top:.6rem;">R$ 389,00</div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="product-card reveal">
+      <div class="product-img" style="background: #e2e8e4;">
+        <div class="product-badge sale">Sale</div>
+        <svg width="110" height="140" viewBox="0 0 110 140" opacity="0.2">
+          <path d="M5 15 L25 5 L55 18 L85 5 L105 15 L95 80 L15 80 Z" fill="#1c1c1a"/>
+          <path d="M15 80 L10 140 L50 140 L55 95 L60 140 L100 140 L95 80 Z" fill="#1c1c1a"/>
+        </svg>
+        <div class="product-actions">
+          <button onclick="addToCart('Blusa Seda Off-White')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+      <div class="product-cat">Blusas</div>
+      <div class="product-name">Blusa Seda Off-White</div>
+      <div class="color-dots">
+        <div class="dot" style="background:#f5f0e8;"></div>
+        <div class="dot" style="background:#d4c5b0;"></div>
+      </div>
+      <div class="product-price" style="margin-top:.6rem;">
+        <span class="old">R$ 259,00</span>
+        <span class="new">R$ 179,00</span>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="product-card reveal">
+      <div class="product-img" style="background: #e8e2da;">
+        <svg width="110" height="150" viewBox="0 0 110 150" opacity="0.2">
+          <rect x="10" y="5" width="90" height="58" rx="3" fill="#1c1c1a"/>
+          <path d="M10 63 L2 150 L48 150 L55 85 L62 150 L108 150 L100 63 Z" fill="#1c1c1a"/>
+        </svg>
+        <div class="product-actions">
+          <button onclick="addToCart('Conjunto Linho Cru')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+      <div class="product-cat">Conjuntos</div>
+      <div class="product-name">Conjunto Linho Cru</div>
+      <div class="color-dots">
+        <div class="dot" style="background:#f0e8d8;"></div>
+        <div class="dot" style="background:#8a7968;"></div>
+      </div>
+      <div class="product-price" style="margin-top:.6rem;">R$ 549,00</div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="product-card reveal">
+      <div class="product-img" style="background: #dde2e8;">
+        <div class="product-badge">Exclusivo</div>
+        <svg width="100" height="155" viewBox="0 0 100 155" opacity="0.2">
+          <ellipse cx="50" cy="22" rx="18" ry="20" fill="#1c1c1a"/>
+          <path d="M32 42 C22 62 18 105 22 135 L78 135 C82 105 78 62 68 42 Z" fill="#1c1c1a"/>
+          <path d="M32 42 C26 58 10 70 4 86 L18 90 C26 76 36 64 40 52 Z" fill="#1c1c1a"/>
+          <path d="M68 42 C74 58 90 70 96 86 L82 90 C74 76 64 64 60 52 Z" fill="#1c1c1a"/>
+          <path d="M30 135 L28 155 L46 155 L50 142 L54 155 L72 155 L70 135 Z" fill="#1c1c1a"/>
+          <path d="M22 95 Q50 110 78 95" stroke="#c9a96e" stroke-width="1.5" fill="none"/>
+          <path d="M22 110 Q50 125 78 110" stroke="#c9a96e" stroke-width="1.2" fill="none" opacity="0.5"/>
+        </svg>
+        <div class="product-actions">
+          <button onclick="addToCart('Maxi Vestido Canelado')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+      <div class="product-cat">Vestidos</div>
+      <div class="product-name">Maxi Vestido Canelado</div>
+      <div class="color-dots">
+        <div class="dot" style="background:#1c1c1a;"></div>
+        <div class="dot" style="background:#8b4b3e;"></div>
+        <div class="dot" style="background:#4a6b5c;"></div>
+      </div>
+      <div class="product-price" style="margin-top:.6rem;">R$ 469,00</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BANNER -->
+<div class="banner">
+  <div class="banner-left">
+    <p class="banner-tag">Coleção Especial</p>
+    <h2>Looks para<br/>cada <em>momento</em></h2>
+    <p class="banner-desc">Do café da manhã ao jantar. Peças versáteis que acompanham seu dia com elegância e conforto.</p>
+    <a href="#" class="btn btn-light">Descobrir o lookbook</a>
+  </div>
+  <div class="banner-right">
+    <div class="banner-num">25</div>
+    <div style="text-align:center; position:relative; z-index:1;">
+      <div style="font-family:'Cormorant Garamond',serif; font-size:1.2rem; color:var(--mid); margin-bottom:.5rem;">até</div>
+      <div style="font-family:'Cormorant Garamond',serif; font-size:5rem; font-weight:300; line-height:1; color:var(--charcoal);">25%</div>
+      <div style="font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--mid); margin-top:.5rem;">na coleção anterior</div>
+      <a href="#" class="btn btn-dark" style="margin-top:2rem; display:inline-block;">Ver ofertas</a>
+    </div>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <p class="section-label reveal">Fique por dentro</p>
+  <h2 class="reveal">Receba nossas novidades</h2>
+  <p class="reveal">Cadastre seu e-mail e seja a primeira a saber sobre novas coleções, promoções exclusivas e dicas de estilo.</p>
+  <div class="email-form reveal">
+    <input type="email" placeholder="seu@email.com.br" id="emailInput"/>
+    <button onclick="subscribe()">Cadastrar</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">MAEVE</div>
+      <p>Moda feminina com propósito — peças atemporais, feitas para durar e encantar.</p>
+    </div>
+    <div class="footer-col">
+      <h4>A Loja</h4>
+      <ul>
+        <li><a href="#">Sobre nós</a></li>
+        <li><a href="#">Sustentabilidade</a></li>
+        <li><a href="#">Trabalhe conosco</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Atendimento</h4>
+      <ul>
+        <li><a href="#">Trocas e devoluções</a></li>
+        <li><a href="#">Rastrear pedido</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contato</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Redes Sociais</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Pinterest</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 MAEVE. Todos os direitos reservados.</span>
+    <span>Feito com ♥ no Brasil</span>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <span class="cart-title">Seu Carrinho</span>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty-icon">🛍</div>
+    <p>Seu carrinho está vazio.</p>
+    <a href="#produtos" class="btn btn-dark" onclick="closeCart()" style="margin-top:.5rem;">Explorar produtos</a>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── CURSOR ──
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+    ring.style.left = e.clientX + 'px';
+    ring.style.top  = e.clientY + 'px';
+  });
+
+  // ── REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e,i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => obs.observe(el));
+
+  // ── CART ──
+  let cartItems = [];
+
+  function openCart() {
+    document.getElementById('cartOverlay').classList.add('open');
+    document.getElementById('cartSidebar').classList.add('open');
+  }
+  function closeCart() {
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.getElementById('cartSidebar').classList.remove('open');
+  }
+
+  function addToCart(name) {
+    cartItems.push(name);
+    document.getElementById('cartCount').textContent = cartItems.length;
+    showToast('✓ ' + name + ' adicionado!');
+    renderCart();
+  }
+
+  function renderCart() {
+    const body = document.getElementById('cartBody');
+    if (cartItems.length === 0) {
+      body.innerHTML = `<div class="cart-empty-icon">🛍</div><p>Seu carrinho está vazio.</p>`;
+      return;
+    }
+    const counts = {};
+    cartItems.forEach(i => counts[i] = (counts[i] || 0) + 1);
+    let html = '<div style="width:100%;">';
+    Object.entries(counts).forEach(([item, qty]) => {
+      html += `<div style="display:flex;justify-content:space-between;align-items:center;padding:.9rem 0;border-bottom:1px solid var(--border);font-size:.82rem;">
+        <span>${item}</span>
+        <span style="color:var(--mid);">x${qty}</span>
+      </div>`;
+    });
+    html += `<div style="padding:1.5rem 0 0;text-align:center;">
+      <button class="btn btn-dark" style="width:100%;cursor:none;" onclick="showToast('Processando pagamento...')">Finalizar compra</button>
+    </div></div>`;
+    body.innerHTML = html;
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function subscribe() {
+    const val = document.getElementById('emailInput').value;
+    if (val.includes('@')) {
+      showToast('✓ Cadastrado com sucesso!');
+      document.getElementById('emailInput').value = '';
+    } else {
+      showToast('Por favor, insira um e-mail válido.');
+    }
+  }
+</script>
+</body>
+</html>
