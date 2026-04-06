@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Meu Portfólio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #13131a;
+      --accent: #7fff6e;
+      --accent2: #5be4f0;
+      --text: #e8e8f0;
+      --muted: #6b6b80;
+      --border: #2a2a38;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: .35;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2.5rem;
+      background: rgba(10,10,15,.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--accent);
+      letter-spacing: -.02em;
+    }
+
+    .logo span { color: var(--text); }
+
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .8rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 2.5rem 4rem;
+      position: relative;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: .35;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    .hero-blob {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(127,255,110,.12) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      font-size: .75rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp .6s .2s forwards;
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: .95;
+      letter-spacing: -.04em;
+      max-width: 900px;
+      opacity: 0;
+      animation: fadeUp .7s .35s forwards;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--accent);
+    }
+
+    .hero-sub {
+      margin-top: 2rem;
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 500px;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeUp .7s .5s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 3rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .7s .65s forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .8rem 1.8rem;
+      border-radius: 4px;
+      font-family: 'DM Mono', monospace;
+      font-size: .85rem;
+      letter-spacing: .05em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0a0f;
+      font-weight: 500;
+      box-shadow: 0 0 0 0 rgba(127,255,110,0);
+    }
+    .btn-primary:hover { box-shadow: 0 0 24px rgba(127,255,110,.4); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent2); color: var(--accent2); }
+
+    /* ── SECTION COMMON ── */
+    section {
+      padding: 6rem 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      letter-spacing: -.03em;
+      margin-bottom: 3rem;
+    }
+
+    /* ── SOBRE ── */
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .sobre-text p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+      font-size: .9rem;
+    }
+
+    .sobre-text p strong { color: var(--text); }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-top: 1.5rem;
+    }
+
+    .skill-tag {
+      padding: .35rem .9rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-size: .75rem;
+      color: var(--muted);
+      transition: border-color .2s, color .2s;
+    }
+    .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+    .sobre-visual {
+      position: relative;
+    }
+
+    .avatar-box {
+      width: 100%;
+      aspect-ratio: 1;
+      max-width: 320px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .avatar-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(127,255,110,.08), rgba(91,228,240,.08));
+    }
+
+    .avatar-initials {
+      font-family: 'Syne', sans-serif;
+      font-size: 5rem;
+      font-weight: 800;
+      color: var(--border);
+      user-select: none;
+    }
+
+    .avatar-corner {
+      position: absolute;
+      width: 40px; height: 40px;
+      border-color: var(--accent);
+      border-style: solid;
+    }
+    .avatar-corner.tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
+    .avatar-corner.br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+
+    /* ── PROJETOS ── */
+    #projetos { background: var(--surface); max-width: 100%; }
+    #projetos > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.8rem;
+      transition: border-color .25s, transform .25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s;
+    }
+
+    .card:hover { border-color: var(--border); transform: translateY(-4px); }
+    .card:hover::after { transform: scaleX(1); }
+
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: .6rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.65;
+      margin-bottom: 1.2rem;
+    }
+
+    .card-links { display: flex; gap: .8rem; }
+    .card-link {
+      font-size: .75rem;
+      color: var(--accent2);
+      text-decoration: none;
+      letter-spacing: .05em;
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s;
+    }
+    .card-link:hover { border-color: var(--accent2); }
+
+    /* ── CONTATO ── */
+    .contato-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .contato-inner .section-title { margin-bottom: 1rem; }
+
+    .contato-inner p {
+      color: var(--muted);
+      font-size: .9rem;
+      max-width: 440px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .contato-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem;
+      font-size: .75rem;
+      color: var(--muted);
+      letter-spacing: .05em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      nav ul { display: none; }
+      .sobre-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">dev<span>.</span>portfólio</div>
+  <ul>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-blob"></div>
+  <p class="hero-tag">// disponível para novos projetos</p>
+  <h1>Olá, eu sou<br/><em>Seu Nome</em></h1>
+  <p class="hero-sub">
+    Desenvolvedor web apaixonado por criar experiências digitais bonitas e funcionais. Transformo ideias em código.
+  </p>
+  <div class="hero-cta">
+    <a href="#projetos" class="btn btn-primary">Ver projetos →</a>
+    <a href="#contato" class="btn btn-outline">Entrar em contato</a>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <p class="section-label reveal">// 01 — sobre mim</p>
+  <h2 class="section-title reveal">Quem sou eu</h2>
+  <div class="sobre-grid">
+    <div class="sobre-text reveal">
+      <p>Olá! Sou <strong>Seu Nome</strong>, um desenvolvedor web baseado em <strong>São Paulo, Brasil</strong>. Tenho paixão por criar interfaces bonitas e código limpo.</p>
+      <p>Estou sempre aprendendo e buscando novos desafios. Acredito que <strong>tecnologia pode transformar vidas</strong> e quero fazer parte disso.</p>
+      <p>Quando não estou codando, você me encontra estudando, jogando ou explorando novas tecnologias.</p>
+      <div class="skills-list">
+        <span class="skill-tag">HTML</span>
+        <span class="skill-tag">CSS</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">GitHub</span>
+        <span class="skill-tag">VS Code</span>
+      </div>
+    </div>
+    <div class="sobre-visual reveal">
+      <div class="avatar-box">
+        <span class="avatar-initials">SN</span>
+        <div class="avatar-corner tl"></div>
+        <div class="avatar-corner br"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section id="projetos" style="padding: 6rem 0;">
+  <div style="padding: 0 2.5rem;">
+    <p class="section-label reveal">// 02 — projetos</p>
+    <h2 class="section-title reveal">O que eu construí</h2>
+  </div>
+  <div class="projects-grid">
+    <div class="card reveal">
+      <div class="card-icon">🌐</div>
+      <h3>Landing Page</h3>
+      <p>Uma página de apresentação responsiva criada com HTML e CSS puro, com animações e design moderno.</p>
+      <div class="card-links">
+        <a href="#" class="card-link">Ver demo →</a>
+        <a href="#" class="card-link">GitHub →</a>
+      </div>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">🧮</div>
+      <h3>Calculadora JS</h3>
+      <p>Calculadora funcional construída com JavaScript puro, com suporte a todas as operações matemáticas básicas.</p>
+      <div class="card-links">
+        <a href="#" class="card-link">Ver demo →</a>
+        <a href="#" class="card-link">GitHub →</a>
+      </div>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">📝</div>
+      <h3>Lista de Tarefas</h3>
+      <p>App de to-do list com localStorage para salvar as tarefas no navegador, com interface simples e intuitiva.</p>
+      <div class="card-links">
+        <a href="#" class="card-link">Ver demo →</a>
+        <a href="#" class="card-link">GitHub →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="contato-inner">
+    <p class="section-label reveal">// 03 — contato</p>
+    <h2 class="section-title reveal">Vamos conversar?</h2>
+    <p class="reveal">Estou aberto a oportunidades, colaborações e boas conversas. Me manda uma mensagem!</p>
+    <div class="contato-links reveal">
+      <a href="mailto:seuemail@gmail.com" class="btn btn-primary">✉ seuemail@gmail.com</a>
+      <a href="https://github.com/seuusuario" target="_blank" class="btn btn-outline">GitHub</a>
+      <a href="https://linkedin.com/in/seuusuario" target="_blank" class="btn btn-outline">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Feito com ♥ por <strong>Seu Nome</strong> — 2025</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Cursor glow on hero
+  const blob = document.querySelector('.hero-blob');
+  document.addEventListener('mousemove', (e) => {
+    blob.style.left = e.clientX + 'px';
+    blob.style.top  = e.clientY + 'px';
+  });
+</script>
+
+</body>
+</html>
